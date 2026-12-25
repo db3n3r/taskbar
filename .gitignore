@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Created beside the .exe while it runs
+settings.json
+taskbar-original.json
+errors.log
+
+# Personal files of the editors
+.vs/
+*.user

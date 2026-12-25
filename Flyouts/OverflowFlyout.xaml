@@ -1,0 +1,23 @@
+<flyouts:FlyoutWindow x:Class="Win10TaskbarOverlay.Flyouts.OverflowFlyout"
+                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:flyouts="clr-namespace:Win10TaskbarOverlay.Flyouts"
+                      xmlns:tray="clr-namespace:Win10TaskbarOverlay.Tray"
+                      Title="Ícones ocultos">
+    <Border BorderBrush="{StaticResource FlyoutLineBrush}" BorderThickness="1" Background="{StaticResource MenuBrush}">
+        <ItemsControl x:Name="Icons">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="{Binding Columns, RelativeSource={RelativeSource AncestorType=flyouts:OverflowFlyout}}"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <tray:TrayIconButton Style="{StaticResource FlatButton}" Width="40" Height="40" ToolTip="{Binding Tip}" AutomationProperties.Name="{Binding Tip}">
+                        <Image Source="{Binding Image}" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </tray:TrayIconButton>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Border>
+</flyouts:FlyoutWindow>

@@ -1,0 +1,100 @@
+<flyouts:FlyoutWindow x:Class="Win10TaskbarOverlay.Flyouts.CalendarFlyout"
+                      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:flyouts="clr-namespace:Win10TaskbarOverlay.Flyouts"
+                      Title="Calendário" MouseWheel="OnMouseWheel">
+    <Window.Resources>
+        <!-- Text that brightens under the mouse, without a background -->
+        <Style x:Key="LinkButton" TargetType="Button">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <ContentPresenter x:Name="Text" Opacity="0.85" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Text" Property="Opacity" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="flyouts:CalendarCell">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="flyouts:CalendarCell">
+                        <Grid Margin="1" Background="Transparent">
+                            <Rectangle x:Name="Fill" Fill="{DynamicResource AccentBrush}" Visibility="Collapsed"/>
+                            <Rectangle x:Name="Gap" Margin="2" Stroke="Black" StrokeThickness="2" Visibility="Collapsed"/>
+                            <Rectangle x:Name="Outline" StrokeThickness="2"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsOutside" Value="True">
+                                <Setter Property="Foreground" Value="#66FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsToday" Value="True">
+                                <Setter TargetName="Fill" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Outline" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsToday" Value="True"/>
+                                    <Condition Property="IsSelected" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Gap" Property="Visibility" Value="Visible"/>
+                            </MultiTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Outline" Property="Stroke" Value="#808080"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Positions were measured on a Windows 10 screenshot at 100% scale -->
+    <Border BorderBrush="{StaticResource FlyoutLineBrush}" BorderThickness="1,1,0,0" Background="{StaticResource FlyoutBrush}">
+        <StackPanel Width="360">
+            <Canvas Height="113">
+                <TextBlock x:Name="TimeText" Canvas.Left="22" Canvas.Top="10" FontFamily="Segoe UI Light" FontSize="48"/>
+                <Button x:Name="TodayLink" Canvas.Left="24" Canvas.Top="72" Style="{StaticResource LinkButton}" Foreground="{DynamicResource AccentLight1Brush}" Click="OnTodayClick"/>
+            </Canvas>
+            <Rectangle Height="1" Fill="{StaticResource FlyoutLineBrush}"/>
+
+            <Grid Height="52">
+                <Button x:Name="PeriodButton" Style="{StaticResource LinkButton}" Foreground="White" Margin="24,0,0,0" HorizontalAlignment="Left" Click="OnPeriodClick"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,12,0">
+                    <Button Style="{StaticResource LinkButton}" Foreground="White" Width="48" Click="OnPreviousClick" AutomationProperties.Name="Anterior">
+                        <TextBlock Style="{StaticResource Icon}" Width="48" TextAlignment="Center" Text="&#xE70E;"/>
+                    </Button>
+                    <Button Style="{StaticResource LinkButton}" Foreground="White" Width="48" Click="OnNextClick" AutomationProperties.Name="Próximo">
+                        <TextBlock Style="{StaticResource Icon}" Width="48" TextAlignment="Center" Text="&#xE70D;"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid Height="294">
+                <StackPanel x:Name="MonthView" Margin="12,0">
+                    <UniformGrid x:Name="WeekdayRow" Rows="1" Height="30"/>
+                    <UniformGrid x:Name="DayGrid" Rows="6" Columns="7" Height="252"/>
+                </StackPanel>
+                <!-- Months of a year, or years of a decade -->
+                <UniformGrid x:Name="PeriodGrid" Rows="4" Columns="4" Margin="12,0,12,12" Visibility="Collapsed"/>
+            </Grid>
+        </StackPanel>
+    </Border>
+</flyouts:FlyoutWindow>
