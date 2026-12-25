@@ -5,8 +5,8 @@
 Troca a barra do Windows 11 por uma com a aparência e o comportamento da do Windows 10.<br>
 É um único `.exe`: não precisa instalar nada, e a barra original volta quando você sai.
 
-[![Versão](https://img.shields.io/github/v/release/db3n3r/taskbar?label=vers%C3%A3o&color=0078D4)](https://github.com/db3n3r/taskbar/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/db3n3r/taskbar/total?label=downloads&color=0078D4)](https://github.com/db3n3r/taskbar/releases)
+[![Versão](https://img.shields.io/github/v/release/db3n3r/taskbar?color=0078D4&label=vers%C3%A3o)](https://github.com/db3n3r/taskbar/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/db3n3r/taskbar/total?color=0078D4&label=downloads)](https://github.com/db3n3r/taskbar/releases)
 ![Windows 11 de 64 bits](https://img.shields.io/badge/Windows%2011-64%20bits-0078D4)
 ![.NET 8](https://img.shields.io/badge/.NET-8-512BD4)
 
@@ -16,7 +16,7 @@ Troca a barra do Windows 11 por uma com a aparência e o comportamento da do Win
 [Limitações](#limitações) ·
 [Compilar](#compilar)
 
-<img src="docs/tela.png" alt="Área de trabalho do Windows 11 com a barra do Windows 10 e o calendário aberto">
+![Área de trabalho do Windows 11 com a barra do Windows 10 e o calendário aberto](docs/tela.png)
 
 </div>
 
