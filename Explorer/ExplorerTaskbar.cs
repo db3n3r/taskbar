@@ -57,12 +57,26 @@ internal static class ExplorerTaskbar
     public static void Restore()
     {
         if (!NeedsRestore) return;
-        var saved = JsonSerializer.Deserialize<SavedSettings>(File.ReadAllText(SavedPath))!;
+        var saved = ReadSaved();
         var hwnd = FindWindow();
         AppBar.SetTaskbarState(hwnd, saved.State);
         WriteAlignment(saved.Alignment);
         ShowWindow(hwnd, SW_SHOWNA);
         File.Delete(SavedPath);
+    }
+
+    /// <summary>A damaged file must not keep the taskbar hidden, so it falls back to the Windows defaults.</summary>
+    private static SavedSettings ReadSaved()
+    {
+        try
+        {
+            if (JsonSerializer.Deserialize<SavedSettings>(File.ReadAllText(SavedPath)) is { } saved) return saved;
+        }
+        catch (JsonException)
+        {
+            // The computer may have been turned off while the file was being written.
+        }
+        return new SavedSettings(State: 0, Alignment: null);
     }
 
     private static int? ReadAlignment()
